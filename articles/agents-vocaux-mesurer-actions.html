@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents vocaux : mesurer les actions, pas seulement la transcription | RoehAI</title>
+<meta name="description" content="AudioAgentBench et Xing-Audio4.0-ASR montrent comment évaluer les outils, l’état, les corrections et la latence des agents vocaux.">
+<link rel="canonical" href="https://roehai.com/articles/agents-vocaux-mesurer-actions.html">
+<style>
+body{margin:0;background:#f7f9fc;color:#172033;font-family:Arial,sans-serif;line-height:1.65}
+main{max-width:860px;margin:auto;background:#fff;padding:28px 20px 64px}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12}h2{margin-top:2.1em;font-size:1.65rem}
+h3{margin-top:1.5em}p,li{font-size:1.03rem}.meta{color:#5d677a;font-size:.95rem}
+.note{border-left:4px solid #2457d6;background:#eef3ff;padding:14px 18px}
+a{color:#2457d6}.cta{background:#172033;color:#fff;padding:22px;border-radius:12px;margin-top:30px}.cta a{color:#fff;font-weight:bold}
+footer{border-top:1px solid #dfe5ef;margin-top:38px;padding-top:18px}
+</style>
+</head>
+<body><main>
+<p class="meta">Évaluation, ASR et fiabilité | Analyse RoehAI | 7 décembre 2026</p>
+<h1>Agents vocaux : mesurer les actions, pas seulement la transcription</h1>
+<p><strong>Variantes de titre :</strong> Pourquoi le WER ne suffit pas pour un agent vocal ; Mesurer les appels d’outils et l’état réel des conversations ; De la transcription correcte à l’action fiable.</p>
+<p><strong>Slug :</strong> agents-vocaux-mesurer-actions</p>
+<p><strong>Extrait réseaux sociaux :</strong> Un agent peut bien transcrire une phrase et tout de même rater un rendez-vous. Deux recherches récentes proposent de mesurer les actions, l’état, les corrections et la latence réelle.</p>
+<div class="note"><strong>Statut :</strong> les deux recherches sont des prépublications. Elles proposent des méthodes prometteuses, mais leurs résultats doivent être reproduits sur les langues et les secteurs de RoehAI.</div>
+
+<p>Un agent vocal peut obtenir une bonne transcription et échouer malgré tout. Il peut choisir le mauvais outil, utiliser un nom mal entendu, oublier une correction ou conserver un état incorrect après plusieurs tours.</p>
+
+<p>Pour une agence qui déploie des agents téléphoniques, le WER reste utile, mais il ne décrit pas toute la qualité du service. La question la plus importante est souvent celle-ci : le bon client a-t-il été retrouvé, le bon rendez-vous a-t-il été déplacé et la confirmation a-t-elle été obtenue ?</p>
+
+<h2>AudioAgentBench expose les erreurs cachées</h2>
+
+<p><a href="https://arxiv.org/abs/2612.04598">AudioAgentBench</a>, soumis le 2 décembre 2026, propose un benchmark multi-tour composé de six tâches, 221 tours audio, des appels d’outils attendus, des schémas d’outils, des bases de connaissances et des variantes enregistrées par humain ou produites par TTS.</p>
+
+<p>Le benchmark compare les sorties aux appels d’outils attendus, à l’état de la tâche et aux sources de connaissances. Il relie également les erreurs afin de ne pas compter plusieurs fois la même défaillance lorsqu’une mauvaise transcription provoque ensuite une mauvaise action.</p>
+
+<p>Sur 420 sessions et 14 907 tours jugés, la meilleure précision sur les tours avec action atteint 61,4 %. Elle tombe à 32,3 % pour une tâche de rendez-vous avec des noms faciles à confondre. Les erreurs peuvent se multiplier jusqu’à 3,15 fois dans les tâches avec état.</p>
+
+<p>Dans une tâche d’épicerie de 30 tours, la précision des outils diminuait de 40,5 points entre la première et la deuxième moitié. Cette observation est directement utile pour RoehAI : un appel long peut dégrader la fiabilité même si les premiers tours sont réussis.</p>
+
+<h2>Xing-Audio4.0-ASR élargit le rôle de l’ASR</h2>
+
+<p>La prépublication <a href="https://arxiv.org/abs/2612.01575">Xing-Audio4.0-ASR</a>, soumise le 1er décembre 2026, propose une ASR qui distingue la transcription verbatim, la normalisation, la reformulation sémantique et la structuration orientée tâche.</p>
+
+<p>Le rapport couvre 13 catégories de langues et dialectes, ainsi que 60 variétés régionales. Il introduit aussi Domino, une méthode de décodage spéculatif qui annonce une accélération de 3,67 à 7,98 fois sur la génération autoregressive. Les auteurs rapportent jusqu’à 98,92 % de précision pour la détection de l’état du tour.</p>
+
+<p>Cette approche peut aider à distinguer une demande, une correction, un acquiescement et une fin de tour. Elle reste toutefois expérimentale. Les données internes et les performances annoncées doivent être vérifiées indépendamment.</p>
+
+<h2>Ce que cela change pour les agences d’agents vocaux</h2>
+<ul>
+<li>Mesurer les mots critiques, les noms, les dates, les montants et les numéros.</li>
+<li>Mesurer l’intention, les corrections, les interruptions et la fin de tour.</li>
+<li>Vérifier le bon outil, les bons arguments et le bon moment d’exécution.</li>
+<li>Contrôler l’état du client, du rendez-vous et du résultat après chaque tour.</li>
+<li>Tester la récupération après erreur, interruption et reconnexion.</li>
+<li>Mesurer la latence du côté du client, jusqu’au premier audio et à la confirmation.</li>
+</ul>
+
+<h2>Ce que RoehAI peut tester ou adapter</h2>
+<h3>Construire un benchmark interne multi-tour</h3>
+<p>Créer des scénarios pour les garages, restaurants, cliniques et services professionnels. Ajouter des corrections, des noms proches, une action d’outil et une vérification finale de l’état.</p>
+<h3>Journaliser les erreurs en chaîne</h3>
+<p>Conserver la transcription, l’intention, l’appel d’outil, les arguments, le résultat et l’état final. Identifier la cause initiale avant de compter ses conséquences.</p>
+<h3>Tester la structuration sémantique</h3>
+<p>Comparer Xing-Audio4.0-ASR à la stack actuelle sur 100 à 200 appels contrôlés. Mesurer la latence, les faux déclenchements, les corrections et les arguments transmis aux outils.</p>
+
+<h2>Conclusion</h2>
+<p>Un agent vocal ne doit pas être évalué comme une simple machine à transcrire. Sa valeur dépend de sa capacité à écouter, maintenir un état, appeler le bon outil, récupérer après une erreur et terminer la bonne action.</p>
+<p>RoehAI peut utiliser ces méthodes pour adapter ses tests aux langues, aux secteurs et aux intégrations métier de chaque client. L’objectif est de vérifier le comportement réel sur les appels qui ont une conséquence.</p>
+<div class="cta"><p>Vous souhaitez mesurer la fiabilité de vos agents sur les appels, les rendez-vous et les outils métier ? <a href="https://roehai.com">Découvrez les agents vocaux RoehAI</a>.</p></div>
+
+<h2>Liens internes suggérés</h2>
+<ul><li>Agents vocaux RoehAI</li><li>Évaluation des appels d’outils</li><li>Performance multilingue</li><li>Latence des agents vocaux</li></ul>
+
+<h2>Idées de liens externes et partenariats</h2>
+<ul><li>Benchmark partagé avec un intégrateur de centres de contacts.</li><li>Étude de cas avec un éditeur de calendrier ou de CRM.</li><li>Protocole de test partagé avec une association de services.</li></ul>
+
+<h2>Mots-clés SEO</h2>
+<p>évaluation agent vocal, benchmark voix IA, appels d’outils vocaux, fiabilité ASR, agent vocal multilingue, latence conversationnelle, état conversationnel.</p>
+
+<h2>FAQ</h2>
+<h3>Pourquoi le WER ne suffit-il pas ?</h3><p>Une transcription correcte peut encore produire un mauvais outil, un mauvais argument ou un mauvais état final.</p>
+<h3>Que faut-il vérifier après un appel d’outil ?</h3><p>Le bon outil, les paramètres, le résultat retourné, la confirmation et l’état réellement enregistré.</p>
+<h3>Ces recherches sont-elles déjà validées en production ?</h3><p>Non. Ce sont des prépublications à reproduire sur les scénarios réels de chaque entreprise.</p>
+
+<footer><h2>Sources et références</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.04598">AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks</a>, Gardenia Liu et al., prépublication arXiv, 2 décembre 2026.</li>
+<li><a href="https://arxiv.org/abs/2612.01575">Xing-Audio4.0-ASR Technical Report</a>, Bing Ma et al., prépublication arXiv, 1er décembre 2026.</li>
+</ul>
+<p><strong>Note :</strong> article basé sur deux prépublications expérimentales. Les résultats ne sont pas une fonctionnalité disponible chez RoehAI.</p></footer>
+</main></body></html>
