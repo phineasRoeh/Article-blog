@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents vocaux : réduire le silence sans compromettre la fiabilité | RoehAI</title>
+<meta name="description" content="Deux recherches récentes proposent de tester les agents vocaux en conditions réelles et de parler plus tôt sans annoncer une réponse encore incertaine.">
+<link rel="canonical" href="https://roehai.com/articles/agents-vocaux-silence-fiabilite.html">
+<style>
+body{margin:0;background:#f7f9fc;color:#172033;font-family:Arial,sans-serif;line-height:1.65}
+main{max-width:860px;margin:auto;background:#fff;padding:28px 20px 64px}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12}h2{margin-top:2.1em;font-size:1.65rem}
+h3{margin-top:1.5em}p,li{font-size:1.03rem}.meta{color:#5d677a;font-size:.95rem}
+.note{border-left:4px solid #2457d6;background:#eef3ff;padding:14px 18px}
+a{color:#2457d6}.cta{background:#172033;color:#fff;padding:22px;border-radius:12px;margin-top:30px}.cta a{color:#fff;font-weight:bold}
+footer{border-top:1px solid #dfe5ef;margin-top:38px;padding-top:18px}
+</style>
+</head>
+<body><main>
+<p class="meta">Fiabilité, latence et évaluation | Analyse RoehAI | 9 décembre 2026</p>
+<h1>Agents vocaux : réduire le silence sans compromettre la fiabilité</h1>
+<p><strong>Variantes de titre :</strong> Tester un agent vocal sur ses vraies actions ; Parler plus tôt, confirmer plus tard ; Pourquoi la fiabilité d’un appel se mesure aussi dans les outils.</p>
+<p><strong>Slug :</strong> agents-vocaux-silence-fiabilite</p>
+<p><strong>Extrait réseaux sociaux :</strong> Un agent vocal doit répondre rapidement, mais il ne doit pas confirmer un mauvais numéro ou un mauvais résultat. Deux recherches récentes proposent des tests et une architecture pour équilibrer vitesse et fiabilité.</p>
+<div class="note"><strong>Statut :</strong> les deux travaux présentés sont des prépublications. Ils donnent des pistes de test, mais ne constituent pas des garanties de production chez RoehAI.</div>
+
+<p>Dans un appel, le client remarque immédiatement un silence trop long. Mais une réponse trop rapide peut être encore plus coûteuse si elle confirme un mauvais rendez-vous, envoie un mauvais SMS ou transmet un numéro erroné à un outil.</p>
+
+<p>La qualité d’un agent vocal ne se résume donc pas à son WER, à son temps de réponse ou à une note de satisfaction. Il faut vérifier ce que l’agent a réellement écrit dans le système métier et ce qu’il fait lorsqu’un utilisateur hésite, se corrige ou parle dans un environnement bruyant.</p>
+
+<h2>Cekura Bench teste des appels répétés avec des actions vérifiables</h2>
+
+<p><a href="https://arxiv.org/abs/2612.12131">Cekura Bench</a>, soumis le 7 décembre 2026, évalue 11 configurations vocales et une référence en cascade sur 2 952 appels. Le benchmark couvre 82 scénarios de prise de rendez-vous et de collecte d’informations soumises à des contraintes fortes.</p>
+
+<p>Les appels sont réels dans le sens où les agents doivent écouter de l’audio multi-tour et appeler des outils. Les outils sont simulés, ce qui permet de vérifier exactement les arguments envoyés. Les interruptions, silences et bruits sont attachés à des lignes du scénario, plutôt qu’à des secondes fixes. Chaque système rencontre donc la même perturbation au même moment du dialogue.</p>
+
+<p>Un scénario ne réussit que si trois appels indépendants passent trois contrôles : résultat conversationnel, vérification déterministe de l’outil et infrastructure. Sur les scénarios de planification, certaines configurations réussissent entre 80 % et 92 % des scénarios à chaque tentative. Sur les scénarios Medicare, elles ne réussissent plus que 4 % à 9 %.</p>
+
+<p>Un exemple est particulièrement utile pour RoehAI : une pause de trois secondes à l’intérieur d’un numéro de téléphone provoquait l’envoi d’un numéro différent dans 16 appels sur 36. Cela montre pourquoi les numéros, dates et identifiants doivent être testés comme des données métier, et non comme de simples mots dans une transcription.</p>
+
+<h2>Speak Early, Commit Late sépare la fluidité et l’engagement</h2>
+
+<p>La prépublication <a href="https://arxiv.org/abs/2612.12517">Speak Early, Commit Late</a> propose une architecture avec deux rôles. Un producteur privé raisonne sur la demande complète pendant qu’un rôle de présentateur maintient la conversation et produit des phrases courtes.</p>
+
+<p>Le présentateur peut parler rapidement pour éviter le silence, mais il ne doit pas annoncer un verdict ou un chiffre tant que le producteur ne l’a pas confirmé. Sur 1 000 questions audio, les auteurs rapportent une progression de l’exactitude de la réponse parlée de 83,1 % à 97,6 %. Les rétractations passent de 11,6 % à 2,2 %, avec 0,34 seconde ajoutée au premier audio.</p>
+
+<p>Le système reste lourd, avec un modèle de 27 milliards de paramètres sur un GPU dans la configuration décrite. Les résultats sont aussi basés sur des benchmarks et non sur des appels commerciaux RoehAI. L’intérêt principal est le principe : produire une parole d’attente ou de progression, mais réserver les engagements irréversibles aux informations confirmées.</p>
+
+<h2>Ce que cela change pour les agences d’agents vocaux</h2>
+<ul>
+<li>Mesurer les arguments transmis aux outils, pas seulement le texte affiché.</li>
+<li>Répéter chaque scénario plusieurs fois avec la même perturbation.</li>
+<li>Séparer les messages réversibles des engagements métier.</li>
+<li>Confirmer les numéros, dates, montants et identités avant l’action.</li>
+<li>Évaluer la réussite par secteur, langue, réseau et longueur d’appel.</li>
+<li>Mesurer la différence entre ce que le juge conversationnel accepte et ce que le système a réellement écrit.</li>
+</ul>
+
+<h2>Ce que RoehAI peut tester ou adapter</h2>
+<h3>Créer un benchmark à trois contrôles</h3>
+<p>Pour chaque scénario, vérifier séparément la réussite conversationnelle, les paramètres envoyés à l’outil et l’état final dans le système RoehAI. Un appel ne doit être considéré comme réussi que si les trois niveaux passent.</p>
+<h3>Ajouter des perturbations ancrées dans le dialogue</h3>
+<p>Insérer une pause dans un numéro, une correction après une date, un acquiescement pendant la réponse et du bruit autour d’un nom propre. Rejouer exactement les mêmes perturbations sur plusieurs versions de l’agent.</p>
+<h3>Tester une parole progressive contrôlée</h3>
+<p>Comparer le silence, une phrase d’attente et une réponse progressive. Autoriser des messages comme « je vérifie » avant la confirmation, mais bloquer toute annonce de chiffre ou d’action lorsque les arguments restent incertains.</p>
+
+<h2>Conclusion</h2>
+<p>Les deux recherches convergent vers une idée simple : la fluidité et la fiabilité doivent être conçues ensemble. Un agent peut parler plus tôt, à condition de ne pas engager une action avant d’avoir les informations nécessaires.</p>
+<p>Pour RoehAI, la prochaine étape utile est un benchmark interne qui rejoue les appels réels avec des perturbations contrôlées et vérifie les valeurs écrites dans les outils. Cette mesure aidera à choisir les bonnes optimisations par secteur et par langue.</p>
+<div class="cta"><p>Vous souhaitez tester la fiabilité de vos agents sur les appels, les outils et les rendez-vous ? <a href="https://roehai.com">Découvrez les agents vocaux RoehAI</a>.</p></div>
+
+<h2>Liens internes suggérés</h2>
+<ul><li>Agents vocaux RoehAI</li><li>Évaluation des appels d’outils</li><li>Latence des agents vocaux</li><li>Performance multilingue</li></ul>
+
+<h2>Idées de liens externes et partenariats</h2>
+<ul><li>Partager un benchmark avec un intégrateur de téléphonie.</li><li>Publier une étude de cas avec un partenaire CRM ou calendrier.</li><li>Présenter le protocole à une association professionnelle des centres de contacts.</li></ul>
+
+<h2>Mots-clés SEO</h2>
+<p>benchmark agent vocal, fiabilité appel IA, appels d’outils, latence conversationnelle, test agent téléphonique, interruption vocale, validation rendez-vous.</p>
+
+<h2>FAQ</h2>
+<h3>Pourquoi tester les arguments des outils ?</h3><p>Parce qu’un agent peut sembler correct à l’oral tout en écrivant une mauvaise date, un mauvais numéro ou un mauvais nom.</p>
+<h3>Comment réduire le silence sans prendre de risque ?</h3><p>Utiliser des messages de progression réversibles et réserver les confirmations aux informations déjà vérifiées.</p>
+<h3>Ces architectures sont-elles prêtes pour RoehAI ?</h3><p>Non. Elles sont expérimentales et doivent être comparées à la stack actuelle sur des appels contrôlés.</p>
+
+<footer><h2>Sources et références</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.12131">Cekura Bench: Benchmarking Realtime Voice Agents Under Cue-Anchored Perturbations</a>, Cekura Team, Dileep Chagam, Luis Ojeda Aguiar et Shashij Gupta, prépublication arXiv, 7 décembre 2026.</li>
+<li><a href="https://arxiv.org/abs/2612.12517">Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</a>, Jie Jin et al., prépublication arXiv, 8 décembre 2026.</li>
+</ul>
+<p><strong>Note :</strong> article basé sur deux prépublications expérimentales. Les résultats ne sont pas des fonctionnalités disponibles chez RoehAI.</p></footer>
+</main></body></html>
