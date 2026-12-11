@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA vocale multilingue : automatiser l'adaptation des modèles ASR</title>
+  <meta name="description" content="ATLAS automatise le réglage des modèles ASR pour les langues peu dotées. Ce que les agences doivent tester avant de déployer un agent vocal.">
+  <link rel="canonical" href="https://www.roehai.com/articles/adapter-asr-multilingue-agentique.html">
+  <style>
+    :root { --bg:#FAF9F7; --ink:#1A1A1A; --muted:#6B6660; --accent:#C96442; --line:#E5E2DC; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial,sans-serif; line-height:1.75; }
+    main { max-width:820px; margin:0 auto; padding:48px 22px 80px; }
+    .back { color:var(--accent); text-decoration:none; font-size:.9rem; }
+    .tag { color:var(--accent); text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; margin-top:42px; }
+    h1,h2,h3 { line-height:1.25; }
+    h1 { font-family:Georgia,serif; font-size:clamp(2.2rem,6vw,4rem); margin:14px 0 24px; }
+    h2 { font-family:Georgia,serif; font-size:1.8rem; margin-top:52px; }
+    h3 { font-size:1.15rem; margin-top:28px; }
+    p { color:#3A3630; }
+    a { color:var(--accent); }
+    .intro { font-size:1.15rem; color:var(--muted); }
+    .note { border-left:3px solid var(--accent); padding:14px 18px; background:#F5F3EF; margin:26px 0; }
+    li { margin:8px 0; color:#3A3630; }
+    .sources { border-top:1px solid var(--line); margin-top:54px; padding-top:12px; }
+    .cta { background:#F5F3EF; padding:24px; margin-top:42px; }
+    footer { border-top:1px solid var(--line); margin-top:60px; padding-top:20px; color:var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Retour aux articles</a>
+  <div class="tag">IA vocale · ASR · Multilingue</div>
+  <h1>IA vocale multilingue : automatiser l'adaptation des modèles ASR</h1>
+  <p class="intro">Une nouvelle recherche acceptée à SLT 2026 propose d'automatiser une partie du travail nécessaire pour adapter la reconnaissance vocale à des langues ou des secteurs peu représentés. Pour les agences, l'enjeu est concret : réduire les essais manuels sans abandonner les mesures de terrain.</p>
+
+  <h2>Le problème concret des agents vocaux</h2>
+  <p>Un agent vocal peut être performant en anglais général et perdre beaucoup de fiabilité dans un appel réel. Les difficultés apparaissent avec les accents, le bruit, les noms propres, les marques, les termes techniques et les langues pour lesquelles il existe peu de données transcrites.</p>
+  <p>Adapter un modèle ASR, ou reconnaissance automatique de la parole, demande souvent de choisir une architecture, des données, des paramètres d'entraînement et une stratégie d'évaluation. Ces choix sont habituellement testés par des spécialistes, un par un. Cette méthode fonctionne, mais elle devient coûteuse dès qu'une agence doit servir plusieurs langues, plusieurs secteurs et plusieurs environnements téléphoniques.</p>
+
+  <h2>Ce que propose ATLAS</h2>
+  <p>La publication <a href="https://arxiv.org/abs/2612.17287">ATLAS: Agentic ASR Tuning for Research Labor Scaling</a>, par Masao Someki, Samuele Cornell, Kuang-Da Wang et Shinji Watanabe, décrit un workflow open source construit sur ESPnet3. L'objectif est de donner à un agent une consigne, une recette initiale et un objectif d'évaluation, puis de lui permettre d'exécuter des expériences successives et de réutiliser les résultats précédents.</p>
+  <p>Les auteurs évaluent la méthode sur des tâches ASR à faibles ressources dans sept langues, ainsi que sur un sous-ensemble de 100 heures de LibriSpeech. Ils la comparent notamment à Optuna, à des bases multilingues sans adaptation et à un réglage humain expert. Les résultats indiquent que l'agent réduit les essais manuels et se rapproche de solutions non agentiques solides sur la plupart des langues testées. La publication est indiquée comme acceptée à SLT 2026, ce qui la rend plus avancée qu'une simple idée non évaluée, même si les résultats restent à confirmer dans des contextes téléphoniques commerciaux. <a href="https://arxiv.org/abs/2612.17287">Lire la publication primaire</a>.</p>
+
+  <div class="note"><strong>À retenir :</strong> ATLAS n'est pas une fonctionnalité déjà disponible dans RoehAI. C'est une méthode de recherche et d'expérimentation qui peut aider à organiser l'adaptation d'un modèle ASR.</div>
+
+  <h2>Pourquoi cette avancée intéresse RoehAI</h2>
+  <p>RoehAI doit pouvoir répondre à des besoins différents : appels entrants, prise de rendez-vous, relance, support client et secteurs avec un vocabulaire propre. Une configuration efficace pour une clinique n'est pas forcément la meilleure pour un garage ou un restaurant.</p>
+  <p>L'intérêt d'une boucle de tuning agentique est de transformer l'adaptation en processus mesurable. L'équipe peut définir une cible, par exemple l'exactitude des dates et des numéros de téléphone en français canadien, puis laisser les expériences comparer les variantes. L'agent de recherche ne remplace pas la validation humaine. Il accélère la recherche des configurations qui méritent un test de production.</p>
+
+  <h2>Ce que cela change pour les agences d'agents vocaux</h2>
+  <p>Une agence sérieuse ne devrait pas présenter un modèle multilingue comme une garantie uniforme. Elle doit mesurer les résultats par langue, accent, secteur, type d'appel et niveau de bruit. L'automatisation du réglage peut rendre cette discipline plus réaliste, surtout lorsque les ressources techniques sont limitées.</p>
+  <p>La bonne question n'est donc pas seulement « quel modèle a le meilleur WER ? ». Il faut aussi demander :</p>
+  <ul>
+    <li>Les noms de clients sont-ils reconnus correctement ?</li>
+    <li>Les dates et les heures sont-elles transformées en paramètres sûrs pour un outil ?</li>
+    <li>La performance reste-t-elle acceptable sur les appels téléphoniques, avec interruptions et chevauchements de parole ?</li>
+    <li>Le gain observé justifie-t-il le coût supplémentaire de calcul et de maintenance ?</li>
+  </ul>
+
+  <h2>Ce que RoehAI peut tester ou adapter</h2>
+  <h3>1. Commencer par un jeu de données ciblé</h3>
+  <p>Rassembler 100 à 300 exemples consentis par langue et par cas d'usage. Le jeu doit contenir des noms, numéros, adresses, dates, heures, formulations naturelles et niveaux de bruit représentatifs. Les transcriptions et les paramètres critiques doivent être vérifiés par un humain.</p>
+  <h3>2. Comparer le tuning agentique à une base simple</h3>
+  <p>Reproduire une expérience limitée avec une configuration de référence, une recherche manuelle courte et une boucle automatisée. Mesurer le WER, mais aussi l'exactitude des champs utiles à l'action, le temps de calcul, le nombre d'essais et la stabilité entre deux jeux de test.</p>
+  <h3>3. Déployer uniquement sous garde-fous</h3>
+  <p>Un modèle adapté ne doit pas déclencher seul une action irréversible. Pour une réservation, un paiement ou un changement de rendez-vous, l'agent doit vérifier les champs critiques et demander confirmation en cas d'incertitude. La meilleure configuration est celle qui améliore le taux de tâche réussie sans augmenter les erreurs dangereuses.</p>
+
+  <h2>Une autre piste récente à surveiller</h2>
+  <p>La publication <a href="https://arxiv.org/abs/2612.15931">How to Train a Frontier LLM-based ASR Model</a>, soumise le 10 décembre 2026, détaille une chaîne d'entraînement combinant pré-entraînement acoustique, adaptation supervisée et post-entraînement par renforcement pour un modèle ASR d'environ un milliard de paramètres. Les auteurs rapportent des résultats de pointe parmi les modèles publics de taille comparable en anglais. C'est une référence utile pour comprendre les choix d'entraînement, mais le périmètre anglais et l'absence de validation directe sur les appels de RoehAI limitent sa transférabilité immédiate.</p>
+
+  <h2>Conclusion</h2>
+  <p>La tendance importante n'est pas de confier aveuglément un agent vocal à une autre IA. Elle consiste à automatiser une partie des essais, tout en gardant des données représentatives, des critères métier et des contrôles humains.</p>
+  <p>Pour les agences, cette approche peut réduire le temps nécessaire pour adapter la reconnaissance vocale à une langue, un accent ou un secteur. Pour RoehAI, elle offre une piste à tester dans une architecture qui combine Telnyx, Gemini Live, des intégrations métier et une validation explicite des actions.</p>
+  <div class="cta">Vous déployez un agent vocal pour votre entreprise ? <a href="https://roehai.com">Découvrez RoehAI</a> et échangez sur un agent adapté à vos langues, vos outils et vos besoins réels.</div>
+
+  <h2>Liens internes suggérés</h2>
+  <ul>
+    <li>Page RoehAI sur les agents vocaux pour entreprises</li>
+    <li>Article sur l'évaluation du taux de réussite d'une tâche vocale</li>
+    <li>Article sur la fiabilité des noms et des mots rares</li>
+  </ul>
+
+  <h2>Idées de backlinks à rechercher</h2>
+  <ul>
+    <li>Un média spécialisé en IA appliquée ou en logiciels pour PME, avec un dossier sur la qualité multilingue des agents vocaux.</li>
+    <li>Un partenaire intégrateur téléphonie ou CRM, avec une étude de cas sur l'adaptation d'un agent à un secteur.</li>
+    <li>Une association québécoise ou canadienne de technologies langagières, avec une contribution sur les tests en français canadien.</li>
+  </ul>
+
+  <h2>Mots-clés SEO</h2>
+  <p>agent vocal multilingue, reconnaissance vocale ASR, adaptation modèle vocal, IA conversationnelle entreprise, français canadien, évaluation agent vocal, tuning automatique ASR</p>
+
+  <h2>FAQ</h2>
+  <h3>ATLAS est-il prêt à être utilisé directement en production ?</h3>
+  <p>Non. La publication présente un workflow de recherche open source. Il faut vérifier son coût, sa reproductibilité et ses résultats sur les appels réels.</p>
+  <h3>Le WER suffit-il pour choisir un modèle ASR ?</h3>
+  <p>Non. Il faut aussi mesurer les champs critiques, le taux de réussite de la tâche, les interruptions, le bruit et les erreurs par langue et par secteur.</p>
+  <h3>Comment tester cette idée sans refaire toute une plateforme ?</h3>
+  <p>Commencez par un petit jeu de données annoté, deux configurations de référence et une boucle d'expériences limitée. Comparez les gains avec le coût et les erreurs introduites.</p>
+
+  <div class="sources">
+    <h2>Sources et références</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.17287">ATLAS: Agentic ASR Tuning for Research Labor Scaling</a>, Masao Someki, Samuele Cornell, Kuang-Da Wang et Shinji Watanabe, 10 décembre 2026, accepté à SLT 2026, prépublication arXiv.</li>
+      <li><a href="https://arxiv.org/abs/2612.15931">How to Train a Frontier LLM-based ASR Model</a>, Shiladitya Dutta, Zakaria Aldeneh, Shaoen Qin, Loren Lugosch, Zijin Gu et Tatiana Likhomanenko, 10 décembre 2026, prépublication arXiv.</li>
+    </ul>
+  </div>
+  <p><strong>Statut :</strong> article principalement basé sur une publication acceptée à SLT 2026. Les résultats de production proposés ici sont des expériences à réaliser, pas des fonctionnalités déjà disponibles chez RoehAI.</p>
+
+  <footer>Article préparé pour le blog de RoehAI. Dernière vérification des sources : 11 décembre 2026.</footer>
+</main>
+</body>
+</html>
