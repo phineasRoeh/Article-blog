@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agents vocaux : évaluer les décisions, pas seulement la transcription</title>
+<meta name="description" content="DECIDE évalue les décisions prises à partir d'appels réels. Découvrez comment tester l'intention, les outils et les noms propres dans un agent vocal.">
+<link rel="canonical" href="https://www.roehai.com/articles/decide-evaluer-decisions-agent-vocal.html">
+<style>
+:root{--bg:#FAF9F7;--ink:#1A1A1A;--muted:#6B6660;--accent:#C96442;--line:#E5E2DC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.75}
+main{max-width:820px;margin:auto;padding:48px 22px 80px}a{color:var(--accent)}.back{font-size:.9rem;text-decoration:none}.tag{margin-top:42px;color:var(--accent);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{line-height:1.25}h1{font-family:Georgia,serif;font-size:clamp(2.2rem,6vw,4rem);margin:14px 0 24px}h2{font-family:Georgia,serif;font-size:1.8rem;margin-top:52px}h3{font-size:1.15rem;margin-top:28px}
+p{color:#3A3630}.intro{font-size:1.15rem;color:var(--muted)}li{margin:8px 0;color:#3A3630}.note,.cta{background:#F5F3EF;padding:20px;margin:28px 0}.note{border-left:3px solid var(--accent)}.sources{border-top:1px solid var(--line);margin-top:54px;padding-top:12px}footer{border-top:1px solid var(--line);margin-top:60px;padding-top:20px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body><main>
+<a class="back" href="../index.html">← Retour aux articles</a>
+<div class="tag">IA vocale · Évaluation · Fiabilité</div>
+<h1>Agents vocaux : évaluer les décisions, pas seulement la transcription</h1>
+<p class="intro">Un agent vocal peut transcrire correctement une phrase et prendre la mauvaise décision. Une nouvelle publication propose d'évaluer directement l'intention, le routage, la sélection d'outils et les signaux de la voix à partir d'appels réels.</p>
+
+<h2>Le problème concret</h2>
+<p>Dans un appel de prise de rendez-vous, l'erreur importante n'est pas toujours un mot mal transcrit. C'est parfois une date mal interprétée, un mauvais service sélectionné ou un outil appelé avec un nom incorrect.</p>
+<p>Les évaluations basées uniquement sur le WER, le taux d'erreur de mots, ne voient pas toujours ces problèmes. Une transcription peut être presque parfaite tout en produisant une action dangereuse. À l'inverse, une petite erreur de transcription peut être sans conséquence si l'état métier final reste correct.</p>
+<p>Les agences qui déploient des agents pour des garages, restaurants, cliniques ou services professionnels ont donc besoin d'une mesure plus proche du résultat réel.</p>
+
+<h2>Ce que propose DECIDE</h2>
+<p>La publication <a href="https://arxiv.org/abs/2612.28106">DECIDE: Decision Evaluation in Calls</a>, par Harsh Pare, Naman Jain, Jayakrishna Sahit Patnala, Sachin Kumar Singh et Siddharth Batra, présente un benchmark de décisions audio.</p>
+<p>Les auteurs utilisent 570 enregistrements de conversations entre agents IA et humains pour créer 4 867 questions. Les extraits durent entre 3 et 25 secondes et couvrent notamment l'intention commerciale, le routage, la sélection d'outils, le tour de parole et des propriétés vocales.</p>
+<p>La publication est une prépublication soumise le 17 décembre 2026. Elle ne fournit pas une fonctionnalité prête à intégrer, mais propose une structure d'évaluation directement utile pour les équipes qui doivent mesurer la fiabilité d'un agent. <a href="https://arxiv.org/abs/2612.28106">Lire la source primaire</a>.</p>
+
+<div class="note"><strong>À retenir :</strong> l'évaluation doit relier l'audio, l'intention, l'outil choisi, les arguments transmis et l'état final de la tâche.</div>
+
+<h2>Pourquoi c'est important pour RoehAI</h2>
+<p>RoehAI permet à un agent de retrouver un client, envoyer un SMS, lancer un appel sortant ou déplacer un rendez-vous. Ces actions nécessitent une évaluation par champ critique, pas seulement une transcription lisible.</p>
+<p>Un benchmark inspiré de DECIDE peut répondre à des questions simples :</p>
+<ul>
+<li>L'agent a-t-il compris la raison de l'appel ?</li>
+<li>A-t-il choisi le bon outil ?</li>
+<li>Les paramètres étaient-ils exacts ?</li>
+<li>A-t-il demandé confirmation lorsque l'information était ambiguë ?</li>
+<li>Le résultat final correspond-il à la demande de l'appelant ?</li>
+</ul>
+
+<h2>Ce que cela change pour les agences d'agents vocaux</h2>
+<p>Une agence sérieuse doit construire ses tests à partir de conversations réelles ou de scénarios représentatifs. Elle doit mesurer séparément l'écoute, la décision et l'exécution.</p>
+<p>Les scores globaux peuvent cacher une faiblesse importante. Un agent peut réussir la majorité des appels simples et échouer sur les noms proches, les numéros dictés rapidement ou les demandes qui changent en cours de conversation.</p>
+<p>Les résultats doivent donc être ventilés par langue, accent, secteur, type d'action, bruit et longueur de l'appel.</p>
+
+<h2>Ce que RoehAI peut tester ou adapter</h2>
+<h3>1. Créer un jeu de décisions métier</h3>
+<p>Commencer avec 100 appels annotés. Pour chaque extrait, enregistrer l'intention correcte, l'outil attendu, les arguments exacts, la nécessité d'une confirmation et l'état final attendu.</p>
+<h3>2. Comparer texte et audio</h3>
+<p>Évaluer le même scénario avec le texte de référence, la transcription ASR et l'audio original. Cette comparaison indique si l'erreur vient de la reconnaissance, du raisonnement ou de l'exécution de l'outil.</p>
+<h3>3. Ajouter des tests d'ambiguïté</h3>
+<p>Inclure des noms similaires, des dates incomplètes, des corrections, des accents québécois et des demandes contradictoires. L'agent doit ralentir, demander une précision ou bloquer l'action lorsque la confiance est insuffisante.</p>
+
+<h2>Une piste complémentaire pour les noms et termes métier</h2>
+<p>La publication [Streaming Contextual Biasing for On-Device Speech LLMs](https://arxiv.org/abs/2612.27663) explore l'ajout d'une liste de noms ou d'entités pertinentes dans un ASR streaming.</p>
+<p>Les auteurs rapportent, avec des listes allant jusqu'à 1 000 entrées, une réduction du WER de 10 % sur six jeux publics et une réduction de 69 % des erreurs sur les mots correspondant aux entités. Sur des listes de contacts non publiques, ils rapportent une réduction de 46 %. Une récupération top-k réduit aussi le temps de décodage par étape de 1,9 fois sur un modèle quantifié. Ces résultats sont expérimentaux et doivent être vérifiés sur les données RoehAI. <a href="https://arxiv.org/abs/2612.27663">Voir la publication</a>.</p>
+<p>Cette approche est intéressante pour les garages, cliniques et entreprises qui utilisent de nombreux noms propres, marques, modèles de véhicules ou services spécialisés. Elle doit cependant être contrôlée pour éviter de forcer l'ASR vers un nom présent dans la liste alors qu'il n'a pas été prononcé.</p>
+
+<h2>Conclusion</h2>
+<p>Un agent vocal fiable ne se définit pas par une transcription parfaite. Il se définit par sa capacité à comprendre la demande, choisir la bonne action, transmettre les bons paramètres et récupérer proprement après une correction.</p>
+<p>DECIDE propose une méthode utile pour rapprocher l'évaluation des réalités opérationnelles. Pour RoehAI, la priorité est de créer un benchmark interne par secteur, langue et action métier, puis de suivre l'évolution des erreurs après chaque changement de modèle ou de configuration.</p>
+<div class="cta">Vous voulez mesurer la fiabilité réelle de vos agents vocaux ? <a href="https://roehai.com">Découvrez RoehAI</a> et échangez sur vos scénarios métier.</div>
+
+<h2>Liens internes suggérés</h2>
+<ul><li>Page RoehAI sur les agents vocaux pour entreprises</li><li>Article sur le taux de réussite d'une tâche vocale</li><li>Article sur les noms rares et les termes métier</li></ul>
+
+<h2>Idées de backlinks</h2>
+<ul><li>Média spécialisé en expérience client, centres de contact ou automatisation des PME.</li><li>Partenaire intégrateur CRM, téléphonie ou prise de rendez-vous.</li><li>Association canadienne en IA, en technologies langagières ou en qualité des services numériques.</li></ul>
+
+<h2>Mots-clés SEO</h2>
+<p>évaluation agent vocal, benchmark IA vocale, outil agent conversationnel, fiabilité reconnaissance vocale, réussite tâche vocale, ASR noms propres, agent vocal PME</p>
+
+<h2>FAQ</h2>
+<h3>Le WER suffit-il pour évaluer un agent vocal ?</h3>
+<p>Non. Il faut aussi mesurer l'intention, le choix de l'outil, les paramètres et l'état final de la tâche.</p>
+<h3>DECIDE est-il un produit prêt à utiliser ?</h3>
+<p>Non. C'est une prépublication qui présente un benchmark et une méthode d'évaluation.</p>
+<h3>Pourquoi tester les noms propres séparément ?</h3>
+<p>Une erreur sur un nom, une adresse ou un numéro peut entraîner une mauvaise fiche client ou une action incorrecte.</p>
+
+<div class="sources"><h2>Sources et références</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.28106">DECIDE: Decision Evaluation in Calls</a>, Harsh Pare et collaborateurs, 17 décembre 2026, prépublication arXiv.</li>
+<li><a href="https://arxiv.org/abs/2612.27663">Streaming Contextual Biasing for On-Device Speech LLMs</a>, Mohammad Sadegh Rasooli, Chao-Wei Huang et Suwon Shon, 16 décembre 2026, prépublication arXiv.</li>
+</ul></div>
+<p><strong>Statut :</strong> article basé sur deux prépublications récentes. Les chiffres sont attribués aux auteurs et doivent être vérifiés sur les données et appels de RoehAI.</p>
+<footer>Article préparé pour le blog de RoehAI. Dernière vérification des sources : 18 décembre 2026.</footer>
+</main></body></html>
