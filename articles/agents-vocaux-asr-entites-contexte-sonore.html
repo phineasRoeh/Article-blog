@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents vocaux : mieux gérer les noms rares et les sons ambiants</title>
+  <meta name="description" content="Search-ASR améliore la reconnaissance des entités rares et AAC-Bench teste le contexte sonore. Les expériences utiles pour les agents RoehAI.">
+  <link rel="canonical" href="https://roehai.com/articles/agents-vocaux-asr-entites-contexte-sonore.html">
+  <style>
+    :root { --bg:#faf9f7; --text:#1a1a1a; --muted:#625d57; --accent:#c96442; --line:#e5e2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Arial,sans-serif; line-height:1.7; }
+    main { max-width:820px; margin:0 auto; padding:56px 20px 80px; }
+    .eyebrow { color:var(--accent); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1,h2,h3 { line-height:1.2; }
+    h1 { font-size:clamp(2.1rem,5vw,3.5rem); margin:.6rem 0 1rem; }
+    h2 { margin-top:2.5rem; font-size:1.8rem; }
+    h3 { margin-top:1.6rem; font-size:1.25rem; }
+    p,li { color:#38332e; }
+    a { color:var(--accent); }
+    .intro { font-size:1.15rem; color:var(--muted); }
+    .note { border-left:3px solid var(--accent); padding:12px 16px; background:#f3eee8; margin:24px 0; }
+    .cta { background:#1a1a1a; color:#fff; padding:24px; margin-top:32px; }
+    .cta p { color:#fff; }
+    .sources { border-top:1px solid var(--line); margin-top:40px; padding-top:20px; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">IA vocale · ASR · Contexte sonore · Veille du 25 décembre 2026</p>
+  <h1>Agents vocaux : mieux gérer les noms rares et les sons ambiants</h1>
+  <p class="intro">Un agent vocal peut comprendre la phrase générale et pourtant rater le nom du client, de la marque ou de l'entreprise. Il peut aussi entendre un son important sans l'utiliser pour adapter son action. Deux recherches récentes proposent de mieux tester ces deux limites.</p>
+
+  <h2>Le problème concret : les mots et les sons qui changent l'action</h2>
+  <p>Dans un appel professionnel, la différence entre deux noms propres peut modifier toute la suite : mauvais client, mauvaise fiche, mauvaise réservation ou mauvais transfert. Les systèmes de reconnaissance vocale disposent souvent de listes de termes, mais elles couvrent mal les entités nouvelles, les noms locaux et les marques peu fréquentes.</p>
+  <p>Un deuxième problème est moins visible : le bruit de fond peut contenir une information utile. Une alarme, une personne qui demande de l'aide, une sonnerie ou un signal sonore peuvent changer la priorité de l'agent. L'audio ne sert donc pas seulement à transcrire la phrase de l'appelant.</p>
+
+  <h2>Search-ASR : rechercher avant de choisir la transcription</h2>
+  <p>La prépublication <a href="https://arxiv.org/abs/2612.38649">Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition</a>, par Yuezhang Peng et ses coauteurs, entraîne un agent vocal à utiliser la recherche pour identifier des noms et entités rares. Le système combine les indices acoustiques, le contexte de la phrase et des candidats trouvés par recherche, puis produit la transcription.</p>
+  <p>Le rapport annonce une baisse de 53,1 % du taux d'erreur anglais et de 25,5 % du taux d'erreur chinois par rapport à Qwen3-Omni sur des benchmarks centrés sur les entités. Il annonce aussi une amélioration du rappel des entités. Ces résultats sont prometteurs pour les noms d'entreprises, les produits et les lieux, mais ils ont été mesurés sur des jeux anglais et chinois. Ils ne prouvent pas encore un gain en français québécois ou dans les appels de RoehAI.</p>
+  <p>La méthode contient un risque important : une recherche peut donner un candidat plausible mais incorrect. L'agent doit donc conserver l'audio, le contexte et un seuil de confiance. Une information récupérée sur le Web ne doit pas remplacer automatiquement la preuve acoustique.</p>
+
+  <h2>AAC-Bench : le contexte sonore est encore mal exploité</h2>
+  <p><a href="https://arxiv.org/abs/2612.40235">AAC-BENCH</a>, par The Hieu Pham, Phuc Huynh, Long Quan Ton et Duc Dung Nguyen, évalue si un agent utilise l'environnement sonore pour adapter son comportement, au lieu de seulement transcrire ou répondre à une question.</p>
+  <p>Les auteurs rapportent que le score AAC-F1 baisse de 30 % pour MiMo-V2.6-Flash et de 45 % pour Gemini 3.8 Live lorsque le contexte doit être entendu plutôt que fourni sous forme de texte. Ils identifient deux échecs : les événements sonores sont moins bien reconnus lorsque l'utilisateur parle, et l'agent n'agit pas toujours correctement même lorsqu'il a reconnu l'événement.</p>
+  <div class="note"><strong>Statut :</strong> Search-ASR est une prépublication annoncée comme acceptée à ICLR 2027. AAC-Bench est une prépublication arXiv du 24 décembre 2026. Les chiffres doivent être reproduits sur les langues, secteurs et environnements de RoehAI.</div>
+
+  <h2>Ce que cela change pour les agences d'agents vocaux</h2>
+  <h3>Ne pas confondre transcription et compréhension opérationnelle</h3>
+  <p>Un WER global peut rester correct alors qu'un nom propre critique est mal reconnu. Les agences doivent mesurer le rappel des noms, marques, adresses, modèles, médicaments ou services propres au secteur. Un test métier doit vérifier que l'agent ouvre la bonne fiche, et pas seulement que la phrase ressemble à la référence.</p>
+
+  <h3>Traiter l'audio ambiant comme un signal à vérifier</h3>
+  <p>Un agent ne doit pas transformer automatiquement chaque bruit en action. Il peut d'abord classer l'événement, estimer sa confiance, demander une confirmation ou transférer l'appel. Cette approche est utile pour les appels en boutique, les garages, les cliniques, les restaurants et les environnements bruyants.</p>
+
+  <h3>Mesurer les écarts par langue et par contexte</h3>
+  <p>Les performances doivent être séparées par langue, accent, bruit, distance au microphone et type de téléphone. Une solution qui fonctionne sur une voix claire en anglais peut se comporter autrement en français québécois, avec un nom local ou une conversation interrompue.</p>
+
+  <h2>Ce que RoehAI peut tester ou adapter</h2>
+  <ol>
+    <li><strong>Priorité 1, entités métier :</strong> créer un jeu de 300 noms, marques, lieux et termes métier issus des clients RoehAI. Mesurer le rappel des entités, l'ouverture de la bonne fiche et le taux de demandes de confirmation.</li>
+    <li><strong>Priorité 2, recherche contrôlée :</strong> tester une recherche de candidats uniquement lorsque le signal acoustique est incertain. Comparer la transcription de base, la liste de termes et la recherche. Rejeter les candidats qui ne concordent pas avec le contexte ou l'audio.</li>
+    <li><strong>Priorité 3, contexte sonore :</strong> ajouter des scénarios avec sonnerie, bruit de restaurant, atelier, voix secondaire et interruption. Mesurer si l'agent détecte le son, s'il adapte correctement l'action et s'il évite les faux déclenchements.</li>
+  </ol>
+  <p>RoehAI peut adapter la configuration par secteur, langue et canal. La recherche peut enrichir la transcription, mais les actions sensibles doivent toujours rester soumises aux permissions, aux confirmations et aux journaux de décision.</p>
+
+  <h2>Conclusion : reconnaître le bon nom et le bon contexte</h2>
+  <p>Search-ASR montre qu'une recherche ciblée peut aider à traiter les entités rares. AAC-Bench rappelle qu'un agent vocal doit aussi comprendre l'audio qui entoure la parole. Pour une agence sérieuse, l'objectif n'est pas de rendre l'agent plus impressionnant sur une démonstration. Il est de réduire les erreurs qui changent réellement l'action.</p>
+  <div class="cta">
+    <p>Vous voulez tester un agent vocal sur vos noms de clients, vos outils et vos environnements réels ? <a href="https://roehai.com">Découvrez RoehAI</a> et construisez un protocole d'évaluation adapté à votre secteur.</p>
+  </div>
+
+  <h2>Liens internes suggérés</h2>
+  <ul>
+    <li>Page RoehAI sur les agents vocaux pour entreprises.</li>
+    <li>Article interne sur la fiabilité des noms rares et des termes métier.</li>
+    <li>Page interne sur les permissions, confirmations et journaux d'outils.</li>
+  </ul>
+
+  <h2>Idées de liens externes et partenariats</h2>
+  <ul>
+    <li>Étude conjointe avec un intégrateur de logiciels de gestion ou de CRM.</li>
+    <li>Retour d'expérience dans un média spécialisé en centres de contact.</li>
+    <li>Protocole de test partagé avec une association québécoise de relation client ou d'accessibilité.</li>
+  </ul>
+
+  <h2>Mots-clés SEO</h2>
+  <p>reconnaissance noms propres IA, ASR entités rares, agent vocal bruit ambiant, transcription métier, agent vocal multilingue, recherche vocale ASR, fiabilité agent conversationnel.</p>
+
+  <h2>FAQ</h2>
+  <h3>La recherche Web peut-elle corriger toutes les erreurs de transcription ?</h3>
+  <p>Non. Elle peut proposer des candidats, mais l'audio, le contexte et un seuil de confiance restent nécessaires.</p>
+  <h3>Pourquoi tester les sons ambiants dans un agent téléphonique ?</h3>
+  <p>Parce qu'un bruit peut signaler une interruption, une urgence ou un changement de contexte, mais aussi provoquer un faux déclenchement.</p>
+  <h3>Ces méthodes sont-elles déjà disponibles chez RoehAI ?</h3>
+  <p>Non. Ce sont des pistes de recherche à valider sur les clients, langues et secteurs de RoehAI.</p>
+
+  <section class="sources">
+    <h2>Sources et références</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.38649">Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition</a>, Yuezhang Peng et al., 23 décembre 2026, prépublication arXiv, annoncée acceptée à ICLR 2027.</li>
+      <li><a href="https://arxiv.org/abs/2612.40235">AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents</a>, The Hieu Pham et al., 24 décembre 2026, prépublication arXiv.</li>
+    </ul>
+    <p><strong>Note de maturité :</strong> Search-ASR est accepté à une conférence mais reste à reproduire en production. AAC-Bench est encore une prépublication. Aucun résultat n'est présenté comme une fonctionnalité déjà disponible chez RoehAI.</p>
+  </section>
+</main>
+</body>
+</html>
