@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents vocaux : mesurer la réussite avant la latence</title>
+  <meta name="description" content="NextDuplex propose un test de centre de contacts sous 1,5 seconde. Découvrez comment RoehAI peut mesurer qualité, sécurité et vitesse ensemble.">
+  <link rel="canonical" href="https://roehai.com/articles/agents-vocaux-evaluation-latence-reelle.html">
+  <style>
+    :root { --bg:#faf9f7; --text:#1a1a1a; --muted:#625d57; --accent:#c96442; --line:#e5e2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Arial,sans-serif; line-height:1.7; }
+    main { max-width:820px; margin:0 auto; padding:56px 20px 80px; }
+    .eyebrow { color:var(--accent); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1,h2,h3 { line-height:1.2; }
+    h1 { font-size:clamp(2.1rem,5vw,3.5rem); margin:.6rem 0 1rem; }
+    h2 { margin-top:2.5rem; font-size:1.8rem; }
+    h3 { margin-top:1.6rem; font-size:1.25rem; }
+    p,li { color:#38332e; }
+    a { color:var(--accent); }
+    .intro { font-size:1.15rem; color:var(--muted); }
+    .note { border-left:3px solid var(--accent); padding:12px 16px; background:#f3eee8; margin:24px 0; }
+    .cta { background:#1a1a1a; color:#fff; padding:24px; margin-top:32px; }
+    .cta p { color:#fff; }
+    .sources { border-top:1px solid var(--line); margin-top:40px; padding-top:20px; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">IA vocale · Évaluation · Latence · Veille du 28 décembre 2026</p>
+  <h1>Agents vocaux : mesurer la réussite avant la latence</h1>
+  <p class="intro">Un agent peut répondre vite et échouer quand même. Une nouvelle méthode d'évaluation pour les centres de contacts propose de réunir qualité, sécurité, interruption et vitesse dans un même protocole. Pour une agence, la leçon est simple : un délai n'a de valeur que s'il respecte la tâche à accomplir.</p>
+
+  <h2>Le problème concret : les tests de laboratoire ne ressemblent pas toujours aux appels</h2>
+  <p>Un appel téléphonique réel combine plusieurs difficultés : audio étroit, bruit de fond, pauses au milieu d'un numéro, chevauchement de parole, correction d'un nom et appel d'un outil. Tester séparément l'ASR, le modèle de langage et la synthèse ne permet pas toujours de voir l'échec final.</p>
+  <p>La prépublication <a href="https://arxiv.org/abs/2612.39541">NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents</a> propose trois niveaux de test. Le premier mesure des composants, le deuxième utilise des extraits audio identiques avec un budget de 1,5 seconde, et le troisième simule des appels multi-tours dans un environnement contrôlé.</p>
+
+  <h2>NextDuplex : une évaluation en trois niveaux</h2>
+  <p>Le niveau P1 couvre neuf tâches, notamment la détection de parole, la reconnaissance vocale, le contrôle des tours, la recherche dans une base de connaissances, l'appel d'outils et l'extraction de formulaires après l'appel.</p>
+  <p>Le niveau P2 utilise 300 sondes audio à deux pistes sur les pauses, les interruptions et les outils. Chaque décision est évaluée dans la même contrainte de téléphonie en temps réel. Le niveau P3 évalue 120 épisodes multi-tours avec cinq domaines, six profils d'appel et quatre variantes de stress. Les auteurs utilisent quatre portes : état, sécurité, flux et parole.</p>
+  <p>Le rapport annonce 3 240 essais en direct. Il indique aussi que l'application stricte d'une limite de 1,5 seconde peut changer fortement le classement des systèmes. Cette observation est importante : le meilleur score hors contrainte n'est pas nécessairement le meilleur agent pour un appel réel.</p>
+  <div class="note"><strong>Statut :</strong> NextDuplex est une prépublication arXiv du 23 décembre 2026. Le protocole est très utile, mais il est centré sur le chinois, l'audio 8 kHz et des scénarios de centre de contacts précis.</div>
+
+  <h2>LeanTTS : une piste pour la synthèse en continu</h2>
+  <p>La prépublication <a href="https://arxiv.org/abs/2612.38755">LeanTTS</a> présente un modèle de synthèse vocale de 58 millions de paramètres pour l'anglais et le mandarin. Il génère des morceaux audio successifs et les libère dès qu'ils sont prêts. Les auteurs annoncent un facteur temps réel de 0,669 et une réduction supplémentaire de 59 % après distillation, avec une baisse modeste de la qualité.</p>
+  <p>Cette piste est intéressante pour les déploiements où le coût CPU et le temps avant le premier audio sont importants. Elle ne doit toutefois pas être considérée comme une solution immédiate pour le français canadien, puisque les expériences rapportées concernent surtout l'anglais et le mandarin.</p>
+
+  <h2>Ce que cela change pour les agences d'agents vocaux</h2>
+  <h3>La vitesse devient une condition de réussite</h3>
+  <p>Mesurer seulement la latence moyenne est insuffisant. Une agence doit définir un budget par événement : premier audio, arrêt après interruption, retour d'outil et confirmation finale. Le résultat doit être accepté uniquement si l'agent reste correct dans ce délai.</p>
+  <h3>Les tests doivent séparer les causes d'échec</h3>
+  <p>Un appel raté peut venir d'une mauvaise transcription, d'une coupure trop rapide, d'un outil incorrect, d'une réponse non autorisée ou d'une synthèse trop lente. Les journaux doivent relier chaque étape à la décision finale.</p>
+  <h3>Le classement doit refléter le marché cible</h3>
+  <p>Un benchmark chinois n'est pas une mesure du français québécois. RoehAI doit adapter les phrases, noms, accents, bruit, secteurs et actions aux appels des clients canadiens.</p>
+
+  <h2>Ce que RoehAI peut tester ou adapter</h2>
+  <ol>
+    <li><strong>Priorité 1, benchmark à quatre portes :</strong> construire 120 appels simulés avec des vérifications d'état, sécurité, flux et parole. Ajouter les scénarios de rendez-vous, SMS, transferts et lecture de fiches.</li>
+    <li><strong>Priorité 2, budget de 1,5 seconde :</strong> mesurer le temps au premier audio, la vitesse de reprise après interruption et la décision d'outil. Comparer les résultats avec et sans contrainte stricte.</li>
+    <li><strong>Priorité 3, test TTS :</strong> comparer la synthèse actuelle à une TTS compacte sur CPU avec les mêmes phrases en français canadien et en anglais canadien. Mesurer temps au premier audio, continuité, prononciation des noms et qualité perçue.</li>
+  </ol>
+  <p>RoehAI peut ainsi adapter ses agents par langue et par secteur, tout en gardant une validation humaine pour les actions sensibles. La performance doit être jugée sur l'appel complet, et non sur une seule métrique de modèle.</p>
+
+  <h2>Conclusion : la meilleure latence est celle qui conserve la bonne action</h2>
+  <p>NextDuplex rappelle qu'un agent vocal doit être évalué sous contrainte réelle, avec la parole, les outils et la sécurité dans la même boucle. LeanTTS montre qu'une synthèse compacte peut réduire le coût et le délai, mais nécessite encore des tests dans les langues de production.</p>
+  <div class="cta">
+    <p>Vous voulez mesurer un agent vocal dans les conditions de vos appels ? <a href="https://roehai.com">Découvrez RoehAI</a> et construisez une évaluation adaptée à votre secteur, vos langues et vos intégrations.</p>
+  </div>
+
+  <h2>Liens internes suggérés</h2>
+  <ul>
+    <li>Page RoehAI sur les agents vocaux pour entreprises.</li>
+    <li>Article sur l'évaluation par réussite de tâche.</li>
+    <li>Page sur la latence, les interruptions et les outils.</li>
+  </ul>
+
+  <h2>Idées de liens externes et partenariats</h2>
+  <ul>
+    <li>Étude commune avec un intégrateur de centres de contacts au Québec.</li>
+    <li>Article invité dans un média spécialisé en expérience client.</li>
+    <li>Partenariat avec une association professionnelle pour définir des tests vocaux en français canadien.</li>
+  </ul>
+
+  <h2>Mots-clés SEO</h2>
+  <p>évaluation agent vocal, benchmark centre de contacts IA, latence agent vocal, agent vocal français canadien, TTS temps réel CPU, test interruption agent vocal, fiabilité IA conversationnelle.</p>
+
+  <h2>FAQ</h2>
+  <h3>Pourquoi imposer une limite de latence ?</h3>
+  <p>Parce qu'un appel peut échouer même si la réponse est correcte lorsqu'elle arrive trop tard ou coupe la parole.</p>
+  <h3>NextDuplex est-il directement applicable à RoehAI ?</h3>
+  <p>Le protocole est transférable, mais les données doivent être adaptées au français canadien et aux secteurs de RoehAI.</p>
+  <h3>LeanTTS peut-il remplacer immédiatement la TTS de RoehAI ?</h3>
+  <p>Non. Le modèle est testé surtout en anglais et en mandarin. Un pilote local doit précéder toute décision.</p>
+
+  <section class="sources">
+    <h2>Sources et références</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.39541">NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents</a>, NextDuplex Team, 23 décembre 2026, prépublication arXiv.</li>
+      <li><a href="https://arxiv.org/abs/2612.38755">LeanTTS: Compact Zero-Shot Text-to-Speech for Real-Time Streaming</a>, Xin Jin et al., 23 décembre 2026, prépublication arXiv.</li>
+    </ul>
+    <p><strong>Note de maturité :</strong> les deux résultats sont des prépublications. Le protocole NextDuplex est directement inspirant pour l'évaluation, mais aucun chiffre n'est présenté comme validé pour RoehAI.</p>
+  </section>
+</main>
+</body>
+</html>
