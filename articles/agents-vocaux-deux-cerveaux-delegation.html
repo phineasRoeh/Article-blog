@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents vocaux : séparer conversation immédiate et tâches longues</title>
+  <meta name="description" content="LLaDA3.0-Live et Chronicle proposent une architecture à deux cerveaux pour parler vite et exécuter les outils en arrière-plan.">
+  <link rel="canonical" href="https://roehai.com/articles/agents-vocaux-deux-cerveaux-delegation.html">
+  <style>
+    :root { --bg:#faf9f7; --text:#1a1a1a; --muted:#625d57; --accent:#c96442; --line:#e5e2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Arial,sans-serif; line-height:1.7; }
+    main { max-width:820px; margin:0 auto; padding:56px 20px 80px; }
+    .eyebrow { color:var(--accent); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1,h2,h3 { line-height:1.2; }
+    h1 { font-size:clamp(2.1rem,5vw,3.5rem); margin:.6rem 0 1rem; }
+    h2 { margin-top:2.5rem; font-size:1.8rem; }
+    h3 { margin-top:1.6rem; font-size:1.25rem; }
+    p,li { color:#38332e; }
+    a { color:var(--accent); }
+    .intro { font-size:1.15rem; color:var(--muted); }
+    .note { border-left:3px solid var(--accent); padding:12px 16px; background:#f3eee8; margin:24px 0; }
+    .cta { background:#1a1a1a; color:#fff; padding:24px; margin-top:32px; }
+    .cta p { color:#fff; }
+    .sources { border-top:1px solid var(--line); margin-top:40px; padding-top:20px; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">IA vocale · Délégation · Temps réel · Veille du 30 décembre 2026</p>
+  <h1>Agents vocaux : séparer conversation immédiate et tâches longues</h1>
+  <p class="intro">Un appelant veut une réponse naturelle, mais une recherche, une lecture de document ou une action métier peut prendre plusieurs secondes. Deux travaux récents proposent de séparer la conversation immédiate des tâches exécutées en arrière-plan, tout en laissant l'appelant interrompre ou corriger l'agent.</p>
+
+  <h2>Le problème concret : parler et travailler au même moment</h2>
+  <p>Un agent vocal doit parfois confirmer une demande, consulter un agenda, lire un document ou interroger plusieurs systèmes. Si la conversation attend la fin de chaque tâche, l'appel devient silencieux. Si l'agent continue sans coordination, il peut exécuter une ancienne demande après que l'appelant l'a corrigée.</p>
+  <p>La solution qui se dessine dans les travaux récents consiste à séparer deux rôles. Un premier composant, rapide, gère l'écoute, les interruptions et les réponses courtes. Un second composant, plus général, exécute la recherche, les outils et les tâches longues. Le premier doit afficher l'état de la tâche sans inventer son résultat.</p>
+
+  <h2>LLaDA3.0-Live : écouter, parler et déléguer</h2>
+  <p><a href="https://arxiv.org/abs/2612.44721">LLaDA3.0-Live</a> est un modèle open source full-duplex qui combine un encodeur audio en continu, un modèle de raisonnement de 7,9 milliards de paramètres avec 1,3 milliard actif et un décodeur audio expressif.</p>
+  <p>Le système aligne perception, génération et délégation sur une même chronologie. Il peut gérer les pauses, les acquiescements et les interruptions, tout en déléguant une tâche de recherche ou d'utilisation d'ordinateur à un agent en arrière-plan.</p>
+  <p>Les auteurs annoncent environ 10 millisecondes avant la première trame audio, 600 millisecondes pour arrêter la parole après une interruption et 990 millisecondes pour reprendre. Ils annoncent aussi un score de 53 sur Full-Duplex-Bench v3. Ces chiffres sont ceux du rapport et ne constituent pas une mesure RoehAI.</p>
+
+  <h2>Chronicle : entraîner et mesurer le système complet</h2>
+  <p><a href="https://arxiv.org/abs/2612.41890">Chronicle</a> propose un cadre de données, d'entraînement et d'évaluation pour des agents à double cerveau. Son benchmark WavAgentBench comprend 1 007 environnements actifs, dont 749 instantanés à tâche unique et 258 tâches de bout en bout.</p>
+  <p>Le benchmark sépare le cerveau temps réel, le système de tâches et l'ensemble de l'agent. Il évalue le dialogue direct, les outils locaux et la délégation asynchrone. Cette séparation est utile pour savoir si un échec vient de l'écoute, de la décision, de l'outil ou de la coordination.</p>
+  <p>Chronicle utilise notamment des récompenses liées à un graphe de prédicats et des relectures contrefactuelles. L'objectif est d'identifier les erreurs critiques de délégation, plutôt que de donner la même importance à chaque étape.</p>
+
+  <div class="note"><strong>Statut :</strong> LLaDA3.0-Live et Chronicle sont des prépublications récentes. Les modèles, benchmarks et chiffres doivent être vérifiés sur les langues, outils et règles de sécurité de RoehAI.</div>
+
+  <h2>Ce que cela change pour les agences d'agents vocaux</h2>
+  <h3>La conversation reste prioritaire</h3>
+  <p>L'agent doit pouvoir dire qu'il travaille, écouter une correction et arrêter une tâche obsolète. Une phrase de progression ne doit jamais être formulée comme une confirmation.</p>
+  <h3>La délégation doit être annulable</h3>
+  <p>Si l'appelant dit « finalement, vendredi », l'ancienne recherche de jeudi doit être marquée obsolète. Les outils doivent recevoir un identifiant de tâche, un état et une règle d'annulation.</p>
+  <h3>Les actions sensibles doivent rester contrôlées</h3>
+  <p>Une architecture en arrière-plan ne doit pas contourner les permissions. L'envoi d'un SMS, le déplacement d'un rendez-vous ou un appel sortant doivent conserver les confirmations et les journaux de décision.</p>
+
+  <h2>Ce que RoehAI peut tester ou adapter</h2>
+  <ol>
+    <li><strong>Priorité 1, séparation des rôles :</strong> définir un front-end vocal chargé des interruptions et un worker chargé des recherches et outils. Mesurer le temps de réponse sans exécuter l'action trop tôt.</li>
+    <li><strong>Priorité 2, annulation :</strong> ajouter des identifiants de tâche et tester les corrections pendant une recherche, une lecture de document ou une modification de rendez-vous.</li>
+    <li><strong>Priorité 3, attribution des échecs :</strong> créer un tableau qui distingue ASR, tour de parole, raisonnement, outil, permission et synthèse. Rejouer les mêmes scénarios après chaque adaptation.</li>
+  </ol>
+  <p>RoehAI peut utiliser cette architecture comme piste d'évolution de son orchestration, sans modifier directement les systèmes de production. Le test doit d'abord être limité à un environnement contrôlé et à des actions réversibles.</p>
+
+  <h2>Conclusion : rester présent sans agir trop vite</h2>
+  <p>LLaDA3.0-Live et Chronicle montrent une direction claire pour les agents vocaux complexes : séparer la présence conversationnelle du travail long, puis coordonner les deux avec des états, des permissions et des annulations.</p>
+  <p>La valeur ne vient pas seulement d'une voix plus rapide. Elle vient d'un agent qui reste disponible, explique ce qu'il fait, accepte une correction et n'exécute que la demande encore valide.</p>
+  <div class="cta">
+    <p>Vous voulez structurer un agent vocal capable de gérer les appels et les outils métier ? <a href="https://roehai.com">Découvrez RoehAI</a> et définissez un protocole de test adapté à vos opérations.</p>
+  </div>
+
+  <h2>Liens internes suggérés</h2>
+  <ul>
+    <li>Page RoehAI sur les agents vocaux pour entreprises.</li>
+    <li>Article interne sur les confirmations et permissions d'outils.</li>
+    <li>Page interne sur les appels sortants, SMS et rendez-vous.</li>
+  </ul>
+
+  <h2>Idées de liens externes et partenariats</h2>
+  <ul>
+    <li>Étude de cas avec un intégrateur de CRM ou de centre de contacts.</li>
+    <li>Tribune dans un média spécialisé en automatisation du service client.</li>
+    <li>Atelier avec une association professionnelle sur la sécurité des agents vocaux.</li>
+  </ul>
+
+  <h2>Mots-clés SEO</h2>
+  <p>agent vocal full-duplex, délégation agent IA, outils en arrière-plan, agent vocal temps réel, orchestration agent conversationnel, annulation action IA, sécurité agent vocal.</p>
+
+  <h2>FAQ</h2>
+  <h3>Pourquoi séparer le dialogue et les tâches longues ?</h3>
+  <p>Pour garder une conversation fluide sans bloquer l'appelant pendant une recherche ou une action.</p>
+  <h3>Une tâche en arrière-plan peut-elle agir sans confirmation ?</h3>
+  <p>Seulement si la politique du client l'autorise. Les actions sensibles doivent conserver permissions, confirmation et journalisation.</p>
+  <h3>Cette architecture est-elle déjà disponible chez RoehAI ?</h3>
+  <p>Non. Il s'agit d'une piste de recherche à tester dans un environnement contrôlé.</p>
+
+  <section class="sources">
+    <h2>Sources et références</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.44721">LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</a>, Haoxing Chen et al., 28 décembre 2026, prépublication arXiv.</li>
+      <li><a href="https://arxiv.org/abs/2612.41890">Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents</a>, Yangzhuo Li et al., 25 décembre 2026, prépublication arXiv.</li>
+    </ul>
+    <p><strong>Note de maturité :</strong> les deux travaux sont des prépublications. Ils décrivent des systèmes et des benchmarks intéressants, mais ne valident pas encore une intégration de production chez RoehAI.</p>
+  </section>
+</main>
+</body>
+</html>
