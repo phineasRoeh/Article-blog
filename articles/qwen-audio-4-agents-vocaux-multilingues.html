@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwen Audio 4 : une nouvelle option pour les agents vocaux multilingues</title>
+  <meta name="description" content="Qwen Audio 4 réunit voix full-duplex, délégation d’outils, ASR multilingue et TTS contrôlable. Voici ce que RoehAI peut tester.">
+  <link rel="canonical" href="https://roehai.com/articles/qwen-audio-4-agents-vocaux-multilingues.html">
+  <style>
+    :root { --bg:#faf9f7; --text:#1a1a1a; --muted:#625e58; --accent:#c96442; --line:#e5e2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Arial,sans-serif; line-height:1.75; }
+    main { max-width:800px; margin:0 auto; padding:80px 22px; }
+    .eyebrow { color:var(--accent); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; font-weight:bold; }
+    h1,h2,h3 { line-height:1.2; }
+    h1 { font-size:clamp(2.1rem,6vw,4rem); margin:18px 0 24px; }
+    h2 { margin-top:52px; font-size:1.8rem; }
+    h3 { margin-top:30px; font-size:1.2rem; }
+    p,li { color:#302d29; }
+    a { color:var(--accent); }
+    .intro { font-size:1.18rem; color:var(--muted); }
+    .note { border-left:3px solid var(--accent); padding:14px 18px; background:#f2eee9; margin:28px 0; }
+    .cta { margin-top:42px; padding:26px; background:#1a1a1a; color:#fff; }
+    .cta p { color:#fff; }
+    .sources { border-top:1px solid var(--line); margin-top:56px; padding-top:28px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">IA vocale · Multilingue · Outils · Temps réel</div>
+  <h1>Qwen Audio 4 : une nouvelle option pour les agents vocaux multilingues</h1>
+  <p class="intro">Qwen Audio 4 réunit une conversation full-duplex, la délégation de tâches, la reconnaissance vocale en continu et une synthèse plus contrôlable. Pour RoehAI, l’intérêt principal est de tester une architecture qui garde la conversation active pendant que le système travaille.</p>
+
+  <h2>Le problème concret des agents vocaux</h2>
+  <p>Un appel client ne se limite pas à répondre à une phrase. L’agent doit parfois retrouver un dossier, vérifier un rendez-vous, consulter une disponibilité ou lancer une action dans un logiciel. Ces opérations prennent du temps. Si la voix attend en silence, l’expérience semble lente. Si l’agent continue de parler sans coordonner l’action, il peut annoncer un résultat obsolète ou exécuter une demande que le client vient de corriger.</p>
+  <p>La documentation officielle d’Alibaba Cloud présente <a href="https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live">Qwen-Audio-4-Live</a> comme un service capable d’écouter et de parler en même temps, tout en déléguant les tâches à l’application ou à un modèle d’arrière-plan. L’utilisateur peut continuer à parler, modifier la demande, suivre sa progression ou demander son annulation.</p>
+
+  <h2>Ce qui est réellement nouveau</h2>
+  <h3>Une voix full-duplex avec délégation contrôlée</h3>
+  <p>Qwen-Audio-4-Live propose deux voies de traitement. Le modèle vocal gère la conversation immédiate. Une application ou un modèle arrière-plan exécute les opérations plus longues. En mode Client, RoehAI pourrait garder le contrôle de ses propres API, de ses règles de sécurité et de ses confirmations. Le résultat est ensuite filtré avant d’être annoncé par la voix.</p>
+  <p>La documentation distingue les outils rapides du premier plan et les tâches plus complexes du second plan. Une fonction simple peut être exécutée directement. Une demande nécessitant plusieurs appels, une vérification ou une décision métier peut rester dans le workflow de RoehAI.</p>
+
+  <h3>Une brique ASR orientée production</h3>
+  <p><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models">Qwen-Audio-4-ASR</a> ajoute la transcription en continu, la diarisation des interlocuteurs, la gestion de paroles superposées, les mots-clés métier et l’utilisation du contexte précédent. Ces fonctions sont directement intéressantes pour les appels où les noms de clients, les marques, les numéros et les termes techniques doivent être transcrits correctement.</p>
+  <p>La version streaming peut aussi produire une transcription incrémentale et activer la diarisation à la demande. Pour RoehAI, il faudrait mesurer si ces fonctions améliorent réellement les résumés post-appel et le rattachement des appels aux bons clients.</p>
+
+  <h3>Une synthèse plus adaptable</h3>
+  <p><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models">Qwen-Audio-4-TTS</a> vise une génération naturelle dans plusieurs langues, avec un contrôle séparé du timbre et du style. La documentation mentionne aussi le contrôle de la durée, de l’accentuation et des balises FineTag. Cela peut être utile pour adapter le rythme, l’emphase et la personnalité d’un agent selon le secteur.</p>
+
+  <div class="note"><strong>Statut :</strong> Qwen Audio 4 est une offre officiellement documentée et accessible par API, mais son intérêt pour RoehAI doit encore être validé sur des appels réels en français canadien et en anglais canadien. Les performances annoncées par le fournisseur ne remplacent pas un test indépendant.</div>
+
+  <h2>Ce que cela change pour les agences d’agents vocaux</h2>
+  <p>La nouveauté importante n’est pas seulement une voix plus naturelle. C’est la possibilité de séparer clairement la conversation, l’exécution et la validation.</p>
+  <ul>
+    <li>L’agent peut rester présent pendant une recherche ou une action longue.</li>
+    <li>Chaque tâche peut avoir un identifiant, un statut, une progression et une possibilité d’annulation.</li>
+    <li>L’application garde la responsabilité de valider les paramètres avant d’appeler un système métier.</li>
+    <li>Les erreurs peuvent être classées séparément : reconnaissance, compréhension, outil, permission, synthèse ou réseau.</li>
+  </ul>
+  <p>Pour une agence sérieuse, cette architecture impose aussi une discipline. Les actions sensibles ne doivent pas être déclenchées uniquement parce qu’un modèle vocal a produit une intention. Il faut conserver les permissions, les confirmations, les journaux et les règles propres à chaque client.</p>
+
+  <h2>Ce que RoehAI peut tester ou adapter</h2>
+  <h3>Expérience 1, priorité haute : comparer le routage des tâches</h3>
+  <p>Créer un bac à sable avec trois scénarios : réponse immédiate, recherche client et déplacement de rendez-vous. Comparer l’architecture actuelle de RoehAI avec Qwen-Audio-4-Live en mode Client. Mesurer le délai de première réponse, le délai de résultat, le nombre d’interruptions ratées et le taux d’actions correctement confirmées.</p>
+
+  <h3>Expérience 2 : tester l’ASR métier</h3>
+  <p>Préparer un jeu de 200 appels anonymisés en français québécois et en anglais canadien, avec noms, numéros, marques et termes sectoriels. Comparer Qwen-Audio-4-ASR avec le pipeline actuel, avec et sans mots-clés métier et contexte conversationnel. Mesurer le taux d’erreur sur les champs importants plutôt que le WER général seulement.</p>
+
+  <h3>Expérience 3 : vérifier la qualité de la voix</h3>
+  <p>Faire évaluer plusieurs réponses courtes par des testeurs internes : prise de rendez-vous, confirmation, transfert et rappel. Mesurer la compréhension, la vitesse perçue, l’emphase et la stabilité de la voix. Ne pas intégrer la synthèse en production avant d’avoir vérifié la prononciation des noms et des expressions propres au Québec.</p>
+
+  <h2>Conclusion</h2>
+  <p>Qwen Audio 4 mérite un test, surtout pour sa combinaison entre conversation full-duplex, délégation et composants ASR/TTS multilingues. Son intérêt pour RoehAI dépendra toutefois de quatre résultats concrets : qualité en français canadien, fiabilité des actions, latence sur notre infrastructure et coût réel par minute.</p>
+  <p>RoehAI peut continuer à adapter son architecture aux nouvelles recherches, aux langues et aux intégrations métier, sans présenter un modèle de laboratoire ou une API récente comme une fonctionnalité déjà disponible. Pour discuter d’un agent vocal adapté à votre entreprise, découvrez <a href="https://roehai.com">RoehAI</a>.</p>
+
+  <h2>Liens internes suggérés</h2>
+  <ul>
+    <li>Page RoehAI sur les agents vocaux pour entreprises</li>
+    <li>Article sur les permissions et confirmations des outils</li>
+    <li>Page sur les appels, rendez-vous et messages automatisés</li>
+  </ul>
+
+  <h2>Idées de liens externes et partenariats</h2>
+  <ul>
+    <li>Étude de cas avec un intégrateur CRM ou centre de contact au Québec.</li>
+    <li>Article invité dans un média spécialisé en automatisation du service client.</li>
+    <li>Atelier avec une association professionnelle sur la sécurité des agents vocaux.</li>
+  </ul>
+
+  <h2>Mots-clés SEO</h2>
+  <p>Qwen Audio 4, agent vocal multilingue, agent vocal full-duplex, reconnaissance vocale en continu, synthèse vocale IA, délégation d’outils, agent vocal Québec.</p>
+
+  <h2>FAQ</h2>
+  <h3>Qwen Audio 4 peut-il remplacer immédiatement le pipeline de RoehAI ?</h3>
+  <p>Non. Il faut d’abord comparer la latence, la qualité en français canadien, les coûts et la fiabilité des actions.</p>
+  <h3>Quelle est la différence entre Client mode et Responses mode ?</h3>
+  <p>En Client mode, l’application exécute et valide la tâche. En Responses mode, Model Studio appelle le modèle arrière-plan configuré.</p>
+  <h3>Pourquoi tester l’ASR séparément de la voix complète ?</h3>
+  <p>Parce qu’une amélioration de transcription peut être utile même si la conversation full-duplex ne convient pas encore à la production.</p>
+
+  <section class="sources">
+    <h2>Sources et références</h2>
+    <ul>
+      <li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live">Qwen-Audio-Live, Alibaba Cloud Model Studio</a>, Alibaba Cloud, mise à jour du 31 décembre 2026, documentation officielle et service API.</li>
+      <li><a href="https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models">Model releases and updates, Alibaba Cloud Model Studio</a>, Alibaba Cloud, publication des modèles Qwen-Audio-4 le 30 décembre 2026, documentation officielle.</li>
+      <li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live-python-sdk">Qwen-Audio-Live Python SDK</a>, Alibaba Cloud, documentation officielle, paramètres de session, formats audio et modes de délégation.</li>
+    </ul>
+    <p><strong>Note de maturité :</strong> Qwen Audio 4 est plus mature qu’une prépublication, car il est disponible comme service API officiellement documenté. Il reste toutefois à valider en conditions RoehAI avant toute décision de production.</p>
+  </section>
+
+  <div class="cta">
+    <h2>Besoin d’un agent vocal pour votre entreprise ?</h2>
+    <p>RoehAI vous aide à automatiser les appels, les rendez-vous et les demandes clients avec une configuration adaptée à votre secteur.</p>
+    <p><a href="https://roehai.com">Découvrir les agents vocaux RoehAI</a></p>
+  </div>
+</main>
+</body>
+</html>
